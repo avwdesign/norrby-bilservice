@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="sv" class="no-js">
+<head>
+  <!-- Ordningen i <head> påverkar hastigheten (Harry Roberts) -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Norrby Bilservice – boka service, bromsar och däck online</title>
+  <meta name="description" content="Bilverkstad för alla märken i Norrby. Boka tid online på en minut, fast pris innan vi börjar och 12 månaders garanti. Ofta klart samma dag.">
+  <meta name="theme-color" content="#0f2340">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Norrby Bilservice – boka verkstadstid online">
+  <meta property="og:description" content="Fast pris innan vi börjar, 12 månaders garanti och ofta klart samma dag.">
+  <meta property="og:image" content="images/hero.svg">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="images/hero.svg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script src="script.js" defer></script>
+  <!-- Strukturerad data för Google (Solis, Mueller). Inga egna betyg i schema: det strider mot Googles riktlinjer. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Norrby Bilservice",
+    "description": "Bilverkstad för alla bilmärken: service, bromsar, däck, AC och felsökning.",
+    "telephone": "+46855501234",
+    "email": "verkstad@norrbybil.example",
+    "image": "images/hero.svg",
+    "priceRange": "495–2 600 kr",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Verkstadsgatan 12",
+      "postalCode": "123 45",
+      "addressLocality": "Norrby",
+      "addressCountry": "SE"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:00", "closes": "16:00" }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<!-- Ikoner: ritas en gång och återanvänds med <use href="#i-..."> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.5-5a2 2 0 0 1 1.9-1.4h9.2a2 2 0 0 1 1.9 1.4L20 15"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M5 7a9 9 0 0 1 4-3"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><path d="M9.2 9.2L20 20"/><path d="M17 20h3v-3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+</svg>
+
+<!-- ========== SIDHUVUD ========== -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Norrby Bilservice, till startsidan">
+      <img src="images/logo.svg" width="40" height="40" alt="">
+      <span>Norrby Bilservice<small>Verkstad för alla bilmärken</small></span>
+    </a>
+    <!-- Krug: få menyval med vanliga ord -->
+    <nav aria-label="Huvudmeny">
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Meny</button>
+      <ul id="menu">
+        <li><a href="#tjanster">Tjänster &amp; priser</a></li>
+        <li><a href="#boka">Boka tid</a></li>
+        <li><a href="#sa-funkar-det">Så funkar det</a></li>
+        <li><a href="#fragor">Frågor</a></li>
+        <li><a href="#hitta">Hitta hit</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+46855501234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>08-555 012 34</a>
+      <a class="btn acc sm" href="#boka">Boka tid</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ========== HERO ==========
+     Krug/Miller: vad, var och hur man köper – direkt. Bokningen börjar redan här med regnumret (Spool: minsta möjliga friktion). -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="status"><span class="chip" data-open>Öppettider</span><span class="status-text">Mån–tor 07–17 · fre 07–16</span></p>
+      <h1>Bilservice i Norrby. <span>Fast pris, ofta klart samma dag.</span></h1>
+      <p class="sub">Service, bromsar, däck, AC och felsökning för alla bilmärken. Du får alltid priset innan vi börjar, och 12 månaders garanti på arbetet.</p>
+
+      <form class="plate-form" id="plate-form" novalidate>
+        <label for="plate">Börja med ditt registreringsnummer</label>
+        <div class="plate-row">
+          <div class="plate">
+            <span class="plate-eu" aria-hidden="true"><b>S</b></span>
+            <input id="plate" name="reg" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="7" placeholder="ABC 123" aria-describedby="plate-err">
+          </div>
+          <button class="btn acc lg" type="submit">Boka tid <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <span class="err" id="plate-err"></span>
+      </form>
+
+      <ul class="proof" aria-label="Kort om oss">
+        <li><b>4,8<svg class="i star" aria-hidden="true"><use href="#i-star"/></svg></b><span>618 omdömen på Google</span></li>
+        <li><b>12 mån</b><span>garanti på arbetet</span></li>
+        <li><b>1 dag</b><span>vanlig leveranstid</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-media">
+      <img src="images/hero.svg" width="800" height="600" alt="Personbil inne i Norrby Bilservices verkstad" fetchpriority="high">
+      <div class="float-card fc-1" aria-hidden="true">
+        <span class="fc-ic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <div><b>Klar att hämta 15:30</b><small>Volvo V60 · service + bromsar</small></div>
+      </div>
+      <div class="float-card fc-2" aria-hidden="true">
+        <span class="fc-ic yel"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span>
+        <div><b>Pris godkänt via sms</b><small>Fast pris: 3 480 kr</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FÖRTROENDE ========== (Aaker, Cialdini: bevis direkt) -->
+<section class="trust" aria-label="Därför väljer kunder oss">
+  <div class="wrap">
+    <ul class="trust-list">
+      <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Fast pris först</b>inget görs utan ditt ok</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Nybilsgarantin gäller</b>service enligt tillverkaren</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><span><b>Alla bilmärken</b>även el- och hybridbilar</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><span><b>Lånebil &amp; nyckelinkast</b>lämna när det passar dig</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== TJÄNSTER & PRISER ==========
+     Crestodina: svara på "vad kostar det?" direkt. Välj bilstorlek så räknas alla priser om (ersätter den gamla priskalkylen). -->
+<section id="tjanster">
+  <div class="wrap">
+    <div class="head row">
+      <div>
+        <p class="eyebrow">Tjänster &amp; priser</p>
+        <h2>Tydliga priser, inklusive moms</h2>
+        <p class="lead">Välj din bilstorlek så ser du vad det kostar. Priset gäller arbete och vanliga förbrukningsdelar.</p>
+      </div>
+      <fieldset class="size-pick">
+        <legend>Din bil</legend>
+        <div class="seg" data-size-group>
+          <label><input type="radio" name="size-top" value="1" checked><span>Liten</span></label>
+          <label><input type="radio" name="size-top" value="1.15"><span>Mellan</span></label>
+          <label><input type="radio" name="size-top" value="1.3"><span>Stor/SUV</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="services">
+      <article class="service">
+        <div class="svc-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="tag">Populärast</span></div>
+        <h3>Service</h3>
+        <p>Olja, filter och kontroll av 40 punkter enligt tillverkarens serviceprogram. Stämpel i serviceboken.</p>
+        <div class="svc-foot"><div><b class="price" data-price="service">1 695 kr</b><small>ca 1,5 tim</small></div><a class="btn line-dark sm" href="#boka" data-book="service">Boka<span class="sr"> service</span></a></div>
+      </article>
+      <article class="service">
+        <div class="svc-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-brake"/></svg></span></div>
+        <h3>Bromsar</h3>
+        <p>Byte av bromsklossar fram eller bak, kontroll av skivor och provkörning efter arbetet.</p>
+        <div class="svc-foot"><div><b class="price" data-price="bromsar">1 990 kr</b><small>ca 1,5 tim</small></div><a class="btn line-dark sm" href="#boka" data-book="bromsar">Boka<span class="sr"> bromsar</span></a></div>
+      </article>
+      <article class="service">
+        <div class="svc-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-tire"/></svg></span><span class="tag">Säsong</span></div>
+        <h3>Hjulskifte</h3>
+        <p>Byte mellan sommar- och vinterhjul, lufttryck och åtdragning. Däckhotell finns från 995 kr per säsong.</p>
+        <div class="svc-foot"><div><b class="price" data-price="hjul">495 kr</b><small>ca 30 min</small></div><a class="btn line-dark sm" href="#boka" data-book="hjul">Boka<span class="sr"> hjulskifte</span></a></div>
+      </article>
+      <article class="service">
+        <div class="svc-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg></span></div>
+        <h3>AC-service</h3>
+        <p>Läcktest, nytt köldmedium och byte av kupéfilter. Klimatanläggningen kyler som ny igen.</p>
+        <div class="svc-foot"><div><b class="price" data-price="ac">1 095 kr</b><small>ca 1 tim</small></div><a class="btn line-dark sm" href="#boka" data-book="ac">Boka<span class="sr"> AC-service</span></a></div>
+      </article>
+      <article class="service">
+        <div class="svc-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span></div>
+        <h3>Felsökning</h3>
+        <p>Lyser en varningslampa? Vi läser av felkoder och förklarar på vanlig svenska vad som behöver göras.</p>
+        <div class="svc-foot"><div><b class="price" data-price="fel">890 kr</b><small>ca 1 tim</small></div><a class="btn line-dark sm" href="#boka" data-book="fel">Boka<span class="sr"> felsökning</span></a></div>
+      </article>
+      <article class="service">
+        <div class="svc-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span></div>
+        <h3>Inför besiktning</h3>
+        <p>Vi går igenom bilen och åtgärdar det som brukar ge anmärkning, så att den går igenom första gången.</p>
+        <div class="svc-foot"><div><b class="price" data-price="besiktning">695 kr</b><small>ca 45 min</small></div><a class="btn line-dark sm" href="#boka" data-book="besiktning">Boka<span class="sr"> inför besiktning</span></a></div>
+      </article>
+    </div>
+    <p class="note">Behöver bilen fler delar ringer vi först och berättar vad det kostar. Inget extra görs utan ditt ok.</p>
+  </div>
+</section>
+
+<!-- ========== BOKNING ==========
+     Spool: inget konto, gästbokning. Wroblewski: få fält, rätt tangentbord, ett steg i taget.
+     Norman: tydlig återkoppling i varje steg. Eyal: kalenderpåminnelse efter bokningen. -->
+<section id="boka" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Boka tid</p>
+      <h2>Boka på en minut – utan konto</h2>
+      <p class="lead">Välj tjänst och tid så bekräftar vi med sms. Hellre prata? Ring <a href="tel:+46855501234">08-555 012 34</a>.</p>
+    </div>
+
+    <div class="booking">
+      <form class="bk" id="bk" novalidate>
+        <ol class="bk-progress" aria-label="Steg i bokningen">
+          <li data-step-ind="0" aria-current="step"><span>1</span>Bil &amp; tjänst</li>
+          <li data-step-ind="1"><span>2</span>Dag &amp; tid</li>
+          <li data-step-ind="2"><span>3</span>Dina uppgifter</li>
+        </ol>
+
+        <!-- STEG 1 -->
+        <fieldset class="bk-step" data-step="0">
+          <legend tabindex="-1">Vilken bil och vad behöver den?</legend>
+          <div class="f">
+            <label for="reg">Registreringsnummer</label>
+            <div class="plate sm-plate">
+              <span class="plate-eu" aria-hidden="true"><b>S</b></span>
+              <input id="reg" name="reg" type="text" data-v="reg" autocomplete="off" autocapitalize="characters" maxlength="7" placeholder="ABC 123">
+            </div>
+            <span class="err"></span>
+          </div>
+          <div class="f">
+            <span class="label" id="size-label">Bilstorlek</span>
+            <div class="seg" role="radiogroup" aria-labelledby="size-label" data-size-group>
+              <label><input type="radio" name="size" value="1" checked><span>Liten</span></label>
+              <label><input type="radio" name="size" value="1.15"><span>Mellan</span></label>
+              <label><input type="radio" name="size" value="1.3"><span>Stor/SUV</span></label>
+            </div>
+          </div>
+          <div class="f">
+            <span class="label" id="svc-label">Tjänst</span>
+            <div class="svc-pick" role="radiogroup" aria-labelledby="svc-label">
+              <label><input type="radio" name="svc" value="service"><span><b>Service</b><em data-price="service">1 695 kr</em></span></label>
+              <label><input type="radio" name="svc" value="bromsar"><span><b>Bromsar</b><em data-price="bromsar">1 990 kr</em></span></label>
+              <label><input type="radio" name="svc" value="hjul"><span><b>Hjulskifte</b><em data-price="hjul">495 kr</em></span></label>
+              <label><input type="radio" name="svc" value="ac"><span><b>AC-service</b><em data-price="ac">1 095 kr</em></span></label>
+              <label><input type="radio" name="svc" value="fel"><span><b>Felsökning</b><em data-price="fel">890 kr</em></span></label>
+              <label><input type="radio" name="svc" value="besiktning"><span><b>Inför besiktning</b><em data-price="besiktning">695 kr</em></span></label>
+            </div>
+            <span class="err" id="svc-err"></span>
+          </div>
+          <div class="bk-nav"><button class="btn acc" type="button" data-next>Välj tid <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </fieldset>
+
+        <!-- STEG 2 -->
+        <fieldset class="bk-step" data-step="1">
+          <legend tabindex="-1">När vill du lämna bilen?</legend>
+          <div class="f">
+            <span class="label" id="day-label">Dag</span>
+            <div class="days" id="days" role="radiogroup" aria-labelledby="day-label"></div>
+          </div>
+          <div class="f">
+            <span class="label" id="time-label">Inlämningstid</span>
+            <div class="times" id="times" role="radiogroup" aria-labelledby="time-label"><p class="muted">Välj en dag först.</p></div>
+            <span class="err" id="time-err"></span>
+          </div>
+          <label class="inl opt"><input type="checkbox" name="lanebil" id="lanebil"> <span><b>Jag vill låna bil</b> – 295 kr per dag, begränsat antal</span></label>
+          <div class="bk-nav"><button class="btn ghost" type="button" data-prev>Tillbaka</button><button class="btn acc" type="button" data-next>Fortsätt <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </fieldset>
+
+        <!-- STEG 3 -->
+        <fieldset class="bk-step" data-step="2">
+          <legend tabindex="-1">Vart skickar vi bekräftelsen?</legend>
+          <div class="two">
+            <div class="f"><label for="name">Namn</label><input id="name" name="namn" type="text" data-v="req" autocomplete="name"><span class="err"></span></div>
+            <div class="f"><label for="tel">Mobilnummer</label><input id="tel" name="mobil" type="tel" data-v="tel" autocomplete="tel" inputmode="tel" placeholder="070-123 45 67"><span class="err"></span></div>
+          </div>
+          <div class="f"><label for="email">E-post <span class="muted">(valfritt, för kvitto)</span></label><input id="email" name="epost" type="email" data-v="email-opt" autocomplete="email"><span class="err"></span></div>
+          <div class="f"><label for="msg">Något vi bör veta? <span class="muted">(valfritt)</span></label><textarea id="msg" name="meddelande" rows="3" placeholder="Till exempel: det låter när jag bromsar."></textarea></div>
+          <!-- Honeypot mot spam (Troy Hunt): osynligt för människor -->
+          <div class="hp" aria-hidden="true"><label for="hp">Lämna tomt</label><input id="hp" name="webbsida" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="f"><label class="inl"><input id="ok1" name="samtycke" type="checkbox" data-v="consent"> <span>Jag godkänner att Norrby Bilservice sparar mina uppgifter för att hantera bokningen.</span></label><span class="err"></span></div>
+          <div class="bk-nav"><button class="btn ghost" type="button" data-prev>Tillbaka</button><button class="btn acc" type="submit">Bekräfta bokning</button></div>
+        </fieldset>
+
+        <!-- KLART -->
+        <div class="bk-done" id="bk-done" hidden tabindex="-1">
+          <span class="done-ic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h3 id="done-title">Tack! Din bokning är skickad.</h3>
+          <p id="done-text"></p>
+          <div class="done-actions">
+            <button class="btn acc" type="button" id="ics"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Lägg till i kalendern</button>
+            <button class="btn ghost" type="button" id="bk-again">Gör en ny bokning</button>
+          </div>
+          <p class="note" id="demo-note"></p>
+        </div>
+      </form>
+
+      <!-- Sammanfattning: syns hela tiden (Nielsen: synlig systemstatus, igenkänning före minne) -->
+      <aside class="bk-summary" aria-label="Din bokning">
+        <h3>Din bokning</h3>
+        <dl>
+          <div><dt>Bil</dt><dd id="sum-reg">–</dd></div>
+          <div><dt>Tjänst</dt><dd id="sum-svc">–</dd></div>
+          <div><dt>Tid</dt><dd id="sum-time">–</dd></div>
+          <div><dt>Lånebil</dt><dd id="sum-loan">Nej</dd></div>
+        </dl>
+        <div class="sum-total"><span>Fast pris från</span><b id="sum-price">–</b></div>
+        <ul class="sum-points">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Betala först när bilen är klar</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gratis att avboka fram till dagen innan</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Kort, Swish eller faktura</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SÅ FUNKAR DET ========== (Miller: en enkel plan) -->
+<section id="sa-funkar-det">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Så funkar det</p>
+      <h2>Fyra steg – och du vet alltid vad det kostar</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="step-ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><h3>Boka online</h3><p>Välj tjänst och tid. Du får en bekräftelse med sms.</p></li>
+      <li><span class="step-ic"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><h3>Lämna bilen</h3><p>Kom på din tid, eller lägg nyckeln i nyckelinkastet kvällen innan.</p></li>
+      <li><span class="step-ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Godkänn priset</h3><p>Hittar vi något mer får du ett sms med bild och pris. Du bestämmer.</p></li>
+      <li><span class="step-ic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Hämta bilen</h3><p>Vi sms:ar när den är klar, oftast samma dag. Betala med kort eller Swish.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== OMDÖMEN ========== (Cialdini: social bevisning – bara riktiga omdömen på en riktig sida) -->
+<section class="dark" aria-labelledby="omdomen">
+  <div class="wrap">
+    <div class="head row">
+      <div>
+        <p class="eyebrow">Omdömen</p>
+        <h2 id="omdomen">Kunderna kommer tillbaka</h2>
+      </div>
+      <p class="rating"><b>4,8</b><span><span class="stars" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span>618 omdömen på Google</span></p>
+    </div>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote><p>”Fick ett sms med bild på de slitna bromsskivorna och ett fast pris. Bilen var klar samma eftermiddag. Precis så här ska en verkstad funka.”</p></blockquote>
+        <figcaption><b>Johanna S.</b><span>Bromsar, Toyota RAV4</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>”Bokade på mobilen på väg hem från jobbet. Smidigt, och de lade in servicen i den digitala serviceboken direkt.”</p></blockquote>
+        <figcaption><b>Ali K.</b><span>Service, Volkswagen Golf</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>”Varningslampan lyste. De förklarade felet utan krångliga ord och det blev billigare än jag trodde.”</p></blockquote>
+        <figcaption><b>Margareta L.</b><span>Felsökning, Volvo XC60</span></figcaption>
+      </figure>
+    </div>
+    <p class="note">Exempelomdömen. Byt mot riktiga omdömen, med kundernas tillåtelse.</p>
+  </div>
+</section>
+
+<!-- ========== FRÅGOR ========== (Crestodina/Krug: svara innan de frågar. Bra även för AI-sökning.) -->
+<section id="fragor">
+  <div class="wrap faq-grid">
+    <div class="head">
+      <p class="eyebrow">Vanliga frågor</p>
+      <h2>Bra att veta</h2>
+      <p class="lead">Hittar du inte svaret? Ring <a href="tel:+46855501234">08-555 012 34</a> så hjälper vi dig.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Förlorar jag nybilsgarantin om jag inte går till märkesverkstaden?</summary><p>Nej. Enligt EU:s regler får du serva bilen var du vill, så länge servicen görs enligt tillverkarens program och med delar av motsvarande kvalitet. Det gör vi alltid, och vi stämplar den digitala serviceboken.</p></details>
+      <details><summary>Hur lång tid tar det?</summary><p>De flesta jobb blir klara samma dag om du lämnar bilen före 08:00. Vi sms:ar när den är klar att hämta.</p></details>
+      <details><summary>Vad händer om ni hittar fler fel?</summary><p>Vi ringer eller sms:ar med bild och fast pris. Inget extra arbete görs utan att du har sagt ja.</p></details>
+      <details><summary>Kan jag lämna bilen utanför öppettiderna?</summary><p>Ja. Ställ bilen på vår parkering och lägg nyckeln i ett kuvert i nyckelinkastet vid entrén.</p></details>
+      <details><summary>Servar ni el- och hybridbilar?</summary><p>Ja. Våra mekaniker är utbildade för högvoltssystem, och vi gör service på alla vanliga el- och hybridmodeller.</p></details>
+      <details><summary>Hur avbokar jag?</summary><p>Ring eller svara på bekräftelse-sms:et. Det är gratis att avboka fram till dagen innan.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HITTA HIT ========== (Fishkin, Shaw: samma uppgifter här som i Google-företagsprofilen) -->
+<section id="hitta" class="soft">
+  <div class="wrap find">
+    <div>
+      <p class="eyebrow">Hitta hit</p>
+      <h2>Verkstadsgatan 12, Norrby</h2>
+      <p class="lead">Fem minuter från E4, avfart Norrby centrum. Gratis parkering vid verkstaden.</p>
+      <ul class="info">
+        <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>Telefon</strong><a href="tel:+46855501234">08-555 012 34</a></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span><strong>E-post</strong><a href="mailto:verkstad@norrbybil.example">verkstad@norrbybil.example</a></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Adress</strong>Verkstadsgatan 12, 123 45 Norrby</span></li>
+      </ul>
+      <h3 class="hours-title">Öppettider <span class="chip" data-open>–</span></h3>
+      <table class="hours" aria-label="Öppettider">
+        <tbody>
+          <tr data-days="1 2 3 4"><th scope="row">Måndag–torsdag</th><td>07:00–17:00</td></tr>
+          <tr data-days="5"><th scope="row">Fredag</th><td>07:00–16:00</td></tr>
+          <tr data-days="6 0"><th scope="row">Lördag–söndag</th><td>Stängt · nyckelinkast öppet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="map">
+      <img src="images/karta.svg" width="600" height="400" alt="Kartskiss: verkstaden ligger på Verkstadsgatan 12 i Norrby" loading="lazy">
+      <a class="btn line-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Verkstadsgatan+12+Norrby" rel="noopener">Vägbeskrivning i Google Maps <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== SIDFOT ========== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><img src="images/logo.svg" width="40" height="40" alt=""><span>Norrby Bilservice<small>Verkstad för alla bilmärken</small></span></a>
+        <p>Familjeägd verkstad i Norrby sedan 2014. Fast pris, 12 månaders garanti och ofta klart samma dag.</p>
+      </div>
+      <div>
+        <h3>Tjänster</h3>
+        <ul><li><a href="#tjanster">Service</a></li><li><a href="#tjanster">Bromsar</a></li><li><a href="#tjanster">Hjulskifte &amp; däckhotell</a></li><li><a href="#tjanster">AC-service</a></li><li><a href="#tjanster">Felsökning</a></li></ul>
+      </div>
+      <div>
+        <h3>Kontakt</h3>
+        <ul><li><a href="tel:+46855501234">08-555 012 34</a></li><li><a href="mailto:verkstad@norrbybil.example">verkstad@norrbybil.example</a></li><li>Verkstadsgatan 12, 123 45 Norrby</li></ul>
+      </div>
+      <div>
+        <h3>Öppettider</h3>
+        <ul><li>Mån–tor 07:00–17:00</li><li>Fre 07:00–16:00</li><li>Lör–sön stängt</li></ul>
+      </div>
+    </div>
+    <p class="legal">© <span class="y"></span> Norrby Bilservice. <strong>Demosida:</strong> fiktivt företag. Alla namn, priser, omdömen, adresser och uppgifter är exempel.</p>
+  </div>
+</footer>
+
+<!-- Fast knapprad i mobilen (Wroblewski: ring och boka inom räckhåll för tummen) -->
+<div class="mobile-bar">
+  <a class="btn line-dark" href="tel:+46855501234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Ring</a>
+  <a class="btn acc" href="#boka">Boka tid</a>
+</div>
+</body>
+</html>

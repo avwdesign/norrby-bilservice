@@ -8,23 +8,59 @@
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const DEMO_NOTE = "Demo: ingen bokning skickas. Koppla formuläret till ett bokningssystem innan sidan används på riktigt.";
+// Språk: index.html är engelska, sv/index.html svenska. Alla texter som skriptet skriver ut finns här på båda språken.
+const SV = document.documentElement.lang === "sv";
+const LOC = SV ? "sv-SE" : "en-GB";
+const T = SV ? {
+  names: { service: "Service", bromsar: "Bromsar", hjul: "Hjulskifte", ac: "AC-service", fel: "Felsökning", besiktning: "Inför besiktning" },
+  cur: " kr", perDay: "/dag", no: "Nej", at: " kl ",
+  regErr: "Skriv registreringsnumret som ABC 123 eller ABC 12A.",
+  nameErr: "Fyll i ditt namn.",
+  telErr: "Skriv ett mobilnummer, så kan vi sms:a bekräftelsen.",
+  emailErr: "Kontrollera e-postadressen, till exempel namn@mail.se.",
+  consentErr: "Kryssa i rutan så att vi får hantera din bokning.",
+  svcErr: "Välj vad bilen behöver.",
+  timeErr: "Välj en ledig tid.", dayTimeErr: "Välj dag och tid.",
+  full: "Fullbokad", sameDay: "Klar samma dag", free: "Ledig", pickDay: "Välj en dag först.",
+  doneTitle: (n) => `Tack, ${n}!`,
+  doneText: (b, when) => `${b.svc} för ${b.reg}, ${when} kl ${b.time}. Lämna bilen på Verkstadsgatan 12.`,
+  demo: "Demo: ingen bokning skickas och inget sms går ut. På den riktiga sajten skickas bokningen till verkstaden och du får en bekräftelse med sms.",
+  open: (h) => `Öppet nu till ${h}:00`, closed: "Stängt just nu",
+  ics: { summary: (b) => `Lämna bilen: ${b.svc} (${b.reg})`, desc: "Frågor? Ring 08-555 012 34.", alarm: "Påminnelse: verkstadstid i morgon", file: "norrby-bilservice-bokning.ics", lang: "SV" }
+} : {
+  names: { service: "Service", bromsar: "Brakes", hjul: "Tyre change", ac: "Air con service", fel: "Fault diagnosis", besiktning: "MOT prep" },
+  cur: " SEK", perDay: "/day", no: "No", at: " at ",
+  regErr: "Enter the registration number as ABC 123 or ABC 12A.",
+  nameErr: "Enter your name.",
+  telErr: "Enter a mobile number so we can text you the confirmation.",
+  emailErr: "Check the email address, for example name@mail.com.",
+  consentErr: "Tick the box so we can handle your booking.",
+  svcErr: "Choose what your car needs.",
+  timeErr: "Choose an available time.", dayTimeErr: "Choose a day and a time.",
+  full: "Fully booked", sameDay: "Ready same day", free: "Available", pickDay: "Choose a day first.",
+  doneTitle: (n) => `Thanks, ${n}!`,
+  doneText: (b, when) => `${b.svc} for ${b.reg}, ${when} at ${b.time}. Drop the car off at Verkstadsgatan 12.`,
+  demo: "Demo: no booking is sent and no text message goes out. On the real site your booking goes to the garage and you get a confirmation by text.",
+  open: (h) => `Open now until ${h}:00`, closed: "Closed right now",
+  ics: { summary: (b) => `Drop off car: ${b.svc} (${b.reg})`, desc: "Questions? Call +46 8 555 012 34.", alarm: "Reminder: garage appointment tomorrow", file: "norrby-bilservice-booking.ics", lang: "EN" }
+};
 
 /* Öppettider: måndag = 1 … söndag = 0. [öppnar, stänger] */
 const HOURS = { 1: [7, 17], 2: [7, 17], 3: [7, 17], 4: [7, 17], 5: [7, 16] };
 
 /* Tjänster: namn, grundpris (liten bil) och ungefärlig tid. Ändra priser här. */
 const SERVICES = {
-  service:    { name: "Service",          base: 1695 },
-  bromsar:    { name: "Bromsar",          base: 1990 },
-  hjul:       { name: "Hjulskifte",       base: 495 },
-  ac:         { name: "AC-service",       base: 1095 },
-  fel:        { name: "Felsökning",       base: 890 },
-  besiktning: { name: "Inför besiktning", base: 695 }
+  service:    { base: 1695 },
+  bromsar:    { base: 1990 },
+  hjul:       { base: 495 },
+  ac:         { base: 1095 },
+  fel:        { base: 890 },
+  besiktning: { base: 695 }
 };
+Object.keys(SERVICES).forEach((k) => { SERVICES[k].name = T.names[k]; });
 const LOAN_CAR = 295; // kr per dag
 
-const kr = (n) => n.toLocaleString("sv-SE") + " kr";
+const kr = (n) => n.toLocaleString(LOC) + T.cur;
 // Större bil kostar mer. Avrundas till "…95 kr" som verkstäder brukar.
 const priceFor = (key, size) => size === 1 ? SERVICES[key].base : Math.round(SERVICES[key].base * size / 10) * 10 - 5;
 
@@ -84,7 +120,7 @@ $("#plate-form").addEventListener("submit", (e) => {
   const input = $("#plate"), err = $("#plate-err");
   const reg = normReg(input.value);
   if (!REG_RE.test(reg)) {
-    err.textContent = "Skriv registreringsnumret som ABC 123 eller ABC 12A.";
+    err.textContent = T.regErr;
     input.setAttribute("aria-invalid", "true");
     input.focus();
     return;
@@ -115,8 +151,8 @@ const isFull = (dateStr, time) => [...(dateStr + time)].reduce((a, c) => a + c.c
 
 openDays(12).forEach((d) => {
   const label = document.createElement("label");
-  label.innerHTML = `<input type="radio" name="dag" value="${iso(d)}"><span><small>${d.toLocaleDateString("sv-SE", { weekday: "short" }).replace(".", "")}</small><b>${d.getDate()}</b><em>${d.toLocaleDateString("sv-SE", { month: "short" }).replace(".", "")}</em></span>`;
-  label.querySelector("input").setAttribute("aria-label", d.toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" }));
+  label.innerHTML = `<input type="radio" name="dag" value="${iso(d)}"><span><small>${d.toLocaleDateString(LOC, { weekday: "short" }).replace(".", "")}</small><b>${d.getDate()}</b><em>${d.toLocaleDateString(LOC, { month: "short" }).replace(".", "")}</em></span>`;
+  label.querySelector("input").setAttribute("aria-label", d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }));
   daysEl.appendChild(label);
 });
 
@@ -128,7 +164,7 @@ function renderTimes(dateStr) {
     const full = isFull(dateStr, t);
     const label = document.createElement("label");
     if (full) label.className = "full";
-    label.innerHTML = `<input type="radio" name="tid" value="${t}"${full ? " disabled" : ""}><span>${t}<small>${full ? "Fullbokad" : parseInt(t, 10) < 9 ? "Klar samma dag" : "Ledig"}</small></span>`;
+    label.innerHTML = `<input type="radio" name="tid" value="${t}"${full ? " disabled" : ""}><span>${t}<small>${full ? T.full : parseInt(t, 10) < 9 ? T.sameDay : T.free}</small></span>`;
     timesEl.appendChild(label);
   });
 }
@@ -154,11 +190,11 @@ function showStep(i, focus = true) {
 }
 
 const rules = {
-  reg: (e) => REG_RE.test(normReg(e.value)) ? "" : "Skriv registreringsnumret som ABC 123 eller ABC 12A.",
-  req: (e) => e.value.trim() ? "" : "Fyll i ditt namn.",
-  tel: (e) => e.value.replace(/\D/g, "").length >= 8 ? "" : "Skriv ett mobilnummer, så kan vi sms:a bekräftelsen.",
-  "email-opt": (e) => !e.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()) ? "" : "Kontrollera e-postadressen, till exempel namn@mail.se.",
-  consent: (e) => e.checked ? "" : "Kryssa i rutan så att vi får hantera din bokning."
+  reg: (e) => REG_RE.test(normReg(e.value)) ? "" : T.regErr,
+  req: (e) => e.value.trim() ? "" : T.nameErr,
+  tel: (e) => e.value.replace(/\D/g, "").length >= 8 ? "" : T.telErr,
+  "email-opt": (e) => !e.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()) ? "" : T.emailErr,
+  consent: (e) => e.checked ? "" : T.consentErr
 };
 function check(el) {
   const msg = rules[el.dataset.v](el);
@@ -178,9 +214,9 @@ form.addEventListener("input", (e) => {
 function validStep(i) {
   let firstBad = null;
   $$("[data-v]", steps[i]).forEach((el) => { if (!check(el) && !firstBad) firstBad = el; });
-  if (i === 0 && !form.svc.value) { $("#svc-err").textContent = "Välj vad bilen behöver."; firstBad = firstBad || $('input[name="svc"]'); }
+  if (i === 0 && !form.svc.value) { $("#svc-err").textContent = T.svcErr; firstBad = firstBad || $('input[name="svc"]'); }
   if (i === 1 && !form.tid?.value) {
-    $("#time-err").textContent = form.dag?.value ? "Välj en ledig tid." : "Välj dag och tid.";
+    $("#time-err").textContent = form.dag?.value ? T.timeErr : T.dayTimeErr;
     firstBad = firstBad || $('input[name="dag"]');
   }
   if (firstBad) firstBad.focus();
@@ -198,8 +234,8 @@ function updateSummary() {
   const loan = $("#lanebil").checked;
   $("#sum-reg").textContent = reg || "–";
   $("#sum-svc").textContent = svc ? SERVICES[svc].name : "–";
-  $("#sum-time").textContent = day ? new Date(day + "T12:00").toLocaleDateString("sv-SE", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "") + (time ? " kl " + time : "") : "–";
-  $("#sum-loan").textContent = loan ? kr(LOAN_CAR) + "/dag" : "Nej";
+  $("#sum-time").textContent = day ? new Date(day + "T12:00").toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "") + (time ? T.at + time : "") : "–";
+  $("#sum-loan").textContent = loan ? kr(LOAN_CAR) + T.perDay : T.no;
   $("#sum-price").textContent = svc ? kr(priceFor(svc, size) + (loan ? LOAN_CAR : 0)) : "–";
 }
 
@@ -218,10 +254,11 @@ form.addEventListener("submit", (e) => {
   };
   steps.forEach((s) => s.classList.remove("current"));
   $$(".bk-progress li").forEach((li) => { li.classList.add("done"); li.removeAttribute("aria-current"); });
-  const when = new Date(lastBooking.day + "T12:00").toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" });
-  $("#done-title").textContent = `Tack ${lastBooking.name}! Din tid är bokad.`;
-  $("#done-text").textContent = `${lastBooking.svc} för ${lastBooking.reg}, ${when} kl ${lastBooking.time}. Vi skickar en bekräftelse med sms. Lämna bilen på Verkstadsgatan 12.`;
-  $("#demo-note").textContent = isBot ? "" : DEMO_NOTE;
+  const when = new Date(lastBooking.day + "T12:00").toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
+  // Ärligt kvitto: demon skickar inget, så vi lovar inget sms (honeypot ifyllt = låtsas lyckas, gör inget)
+  $("#done-title").textContent = T.doneTitle(lastBooking.name);
+  $("#done-text").textContent = T.doneText(lastBooking, when);
+  $("#demo-note").textContent = isBot ? "" : T.demo;
   const done = $("#bk-done");
   done.hidden = false;
   done.focus();
@@ -233,27 +270,27 @@ $("#ics").addEventListener("click", () => {
   const start = lastBooking.day.replace(/-/g, "") + `T${h}${m}00`;
   const end = lastBooking.day.replace(/-/g, "") + `T${String(+h + 1).padStart(2, "0")}${m}00`;
   const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Norrby Bilservice//Bokning//SV",
+    "BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//Norrby Bilservice//Booking//${T.ics.lang}`,
     "BEGIN:VEVENT",
     `UID:${Date.now()}@norrbybil.example`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
     `DTSTART:${start}`, `DTEND:${end}`,
-    `SUMMARY:Lämna bilen: ${lastBooking.svc} (${lastBooking.reg})`,
+    `SUMMARY:${T.ics.summary(lastBooking)}`,
     "LOCATION:Norrby Bilservice, Verkstadsgatan 12, 123 45 Norrby",
-    "DESCRIPTION:Frågor? Ring 08-555 012 34.",
-    "BEGIN:VALARM", "TRIGGER:-PT12H", "ACTION:DISPLAY", "DESCRIPTION:Påminnelse: verkstadstid i morgon", "END:VALARM",
+    `DESCRIPTION:${T.ics.desc}`,
+    "BEGIN:VALARM", "TRIGGER:-PT12H", "ACTION:DISPLAY", `DESCRIPTION:${T.ics.alarm}`, "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  a.download = "norrby-bilservice-bokning.ics";
+  a.download = T.ics.file;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
 $("#bk-again").addEventListener("click", () => {
   form.reset();
-  timesEl.innerHTML = '<p class="muted">Välj en dag först.</p>';
+  timesEl.innerHTML = `<p class="muted">${T.pickDay}</p>`;
   $$("[aria-invalid]", form).forEach((el) => el.removeAttribute("aria-invalid"));
   setSize(1);
   showStep(0);
@@ -265,7 +302,7 @@ $("#bk-again").addEventListener("click", () => {
   const open = !!h && t >= h[0] && t < h[1];
   $$("[data-open]").forEach((el) => {
     el.classList.toggle("on", open);
-    el.textContent = open ? `Öppet nu till ${h[1]}:00` : "Stängt just nu";
+    el.textContent = open ? T.open(h[1]) : T.closed;
   });
   $$(".hours tr").forEach((tr) => tr.classList.toggle("today", tr.dataset.days.split(" ").includes(String(day))));
 })();

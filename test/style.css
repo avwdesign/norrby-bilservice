@@ -469,3 +469,14 @@ header.site { border-bottom: 3px solid var(--yellow); }
 .steps li::before { content: counter(step); display: block; font: 800 2.2rem/1 var(--font-head); color: var(--navy); margin-bottom: .6rem; }
 .quote { background: transparent; border: 0; border-left: 3px solid var(--yellow); border-radius: 0; padding: .3rem 0 .3rem 1.4rem; }
 .quote figcaption { border-top: 0; }
+
+/* SIDHUVUD (eget för Norrby): mörkblå verkstadsskylt med gul kant */
+@media (min-width: 1080px) {
+  header.site { background: var(--navy-dark); backdrop-filter: none; border-bottom: 3px solid var(--yellow); }
+  header.site .logo, header.site #menu a, header.site .nav-phone, header.site .lang { color: #fff; }
+  header.site .logo small { color: var(--on-dark-muted); }
+  header.site .logo img { border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
+  header.site #menu a:hover, header.site .nav-phone:hover { color: var(--yellow); }
+  header.site .nav-phone { font-size: 1.1rem; }
+  header.site :focus-visible { outline-color: var(--yellow); }
+}

@@ -441,3 +441,25 @@ label.inl input { width: 22px; height: 22px; margin-top: .1rem; flex: none; acce
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Snabb info: ett vanligt besök (2026-12-17) ---------- */
+.visit-grid { display: grid; gap: 2rem 4rem; }
+.timeline { list-style: none; margin-top: 1.5rem; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 3.1rem; top: .6rem; bottom: .6rem; width: 2px; background: var(--navy); }
+.timeline li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1rem; padding: .55rem 0; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: calc(3.1rem - 5px); top: 1.05rem; width: 12px; height: 12px; background: var(--yellow); border: 2px solid var(--navy); border-radius: 50%; }
+.timeline time { font: 750 1.05rem/1.6 var(--font-head); font-variant-numeric: tabular-nums; color: var(--navy); }
+.timeline b { display: block; }
+.timeline span { color: var(--muted, #4a5768); font-size: .97rem; }
+.visit-facts { align-self: start; background: var(--navy); color: #fff; padding: 1.4rem 1.6rem; border-bottom: 4px solid var(--yellow); }
+.visit-facts h3 { font-size: 1.15rem; margin-bottom: .6rem; color: var(--yellow); }
+.visit-facts ul { list-style: none; }
+.visit-facts li { padding: .45rem 0 .45rem 1.3rem; border-top: 1px solid rgba(255,255,255,.15); position: relative; }
+.visit-facts li::before { content: ""; position: absolute; left: 0; top: .95rem; width: 8px; height: 8px; background: var(--yellow); }
+@media (min-width: 900px) { .visit-grid { grid-template-columns: 1.4fr 1fr; align-items: center; } }
+.timeline::before { left: 3.75rem; }
+.timeline li { grid-template-columns: 3.2rem 1fr; gap: 1.6rem; }
+.timeline li::before { left: calc(3.75rem - 6px); }
+.timeline span { line-height: 1.5; display: block; }
+.visit h2 + .lead { margin-top: .4rem; }
+@media (min-width: 900px) { .visit-grid { align-items: start; } .visit-facts { margin-top: .5rem; } }

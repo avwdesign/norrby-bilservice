@@ -24,9 +24,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0f2340">
   <link rel="preload" href="images/hero.svg" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
   <!-- Strukturerad data för Google (Solis, Mueller). Inga egna betyg i schema: det strider mot Googles riktlinjer. -->
   <script type="application/ld+json">
   {
@@ -114,6 +114,30 @@
     <div class="hero-media">
       <img src="images/hero.svg" width="800" height="600" alt="A car inside the Norrby Bilservice workshop" fetchpriority="high">
     </div>
+  </div>
+</section>
+
+<!-- SNABB INFO: ett vanligt besök som tidslinje + fakta (Miller: visa planen) -->
+<section class="visit soft" aria-labelledby="visit-h">
+  <div class="wrap visit-grid">
+    <div>
+      <h2 id="visit-h">Drop it off in the morning, pick it up the same day</h2>
+      <p class="lead">This is how a normal visit goes.</p>
+      <ol class="timeline">
+        <li><time>07:30</time><div><b>You drop off the car</b><span>Come at your time, or put the key in the key drop the evening before.</span></div></li>
+        <li><time>10:00</time><div><b>A text if more is needed</b><span>You get a photo and a fixed price. Nothing is done without your ok.</span></div></li>
+        <li><time>15:30</time><div><b>Your car is ready</b><span>We text you. Pay by card, Swish or invoice.</span></div></li>
+      </ol>
+    </div>
+    <aside class="visit-facts" aria-label="Good to know">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Every car make, electric and hybrid too</li>
+        <li>Your new-car warranty stays valid</li>
+        <li>12-month warranty on our work</li>
+        <li>Courtesy car for 295 SEK a day</li>
+      </ul>
+    </aside>
   </div>
 </section>
 
